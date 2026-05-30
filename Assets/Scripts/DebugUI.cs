@@ -8,10 +8,10 @@ public class DebugUI : MonoBehaviour
 
     void Awake()
     {
-        Player.Instance.Raycaster.OnCellTargetChange += _UpdateTargetCellValueText;
+        Player.Instance.Raycaster.OnCellTargetChange += _UpdateTargetCellText;
     }
 
-    private void _UpdateTargetCellValueText(Cell? cell)
+    private void _UpdateTargetCellText(Cell? cell)
     {
         targetCellValueText.text = cell.HasValue ? cell.Value.ToString() : "-";
     }
