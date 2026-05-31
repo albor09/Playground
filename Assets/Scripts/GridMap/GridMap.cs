@@ -6,11 +6,13 @@ public class GridMap : MonoBehaviour
 {
     public Cell size;
     public Vector2 cellSize;
+    public GameObject gridHighlighter;
 
     private List<GridObject> _objects = new List<GridObject>();
     private float _groundPoint;
-
     private GridMapLogic _logic;
+
+
     public void Awake()
     {
         transform.localScale = new Vector3(cellSize.x * size.x, 1, cellSize.y * size.y);
