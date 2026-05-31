@@ -1232,6 +1232,7 @@ GameObject:
   - component: {fileID: 540967265}
   - component: {fileID: 540967268}
   - component: {fileID: 540967267}
+  - component: {fileID: 540967269}
   m_Layer: 6
   m_Name: GridHint
   m_TagString: Untagged
@@ -1311,6 +1312,18 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 540967264}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &540967269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 540967264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1fd7ba918c820c547b35533e5a147390, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CoreAssembly::GridMapHighlighter
 --- !u!1 &600904760
 GameObject:
   m_ObjectHideFlags: 0
@@ -2151,10 +2164,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grid
   size:
-    x: 10
-    y: 10
+    x: 20
+    y: 20
   cellSize: {x: 1, y: 1}
-  gridHighlighter: {fileID: 540967264}
+  gridHighlighter: {fileID: 540967269}
 --- !u!1 &1479172656
 GameObject:
   m_ObjectHideFlags: 0

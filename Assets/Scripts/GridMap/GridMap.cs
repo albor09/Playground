@@ -6,7 +6,7 @@ public class GridMap : MonoBehaviour
 {
     public Cell size;
     public Vector2 cellSize;
-    public GameObject gridHighlighter;
+    public GridMapHighlighter gridHighlighter;
 
     private List<GridObject> _objects = new List<GridObject>();
     private float _groundPoint;
@@ -15,6 +15,7 @@ public class GridMap : MonoBehaviour
 
     public void Awake()
     {
+        gridHighlighter.GridSize = size;
         transform.localScale = new Vector3(cellSize.x * size.x, 1, cellSize.y * size.y);
         _groundPoint = transform.position.y + transform.localScale.y / 2;
 
