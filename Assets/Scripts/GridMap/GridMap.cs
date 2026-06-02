@@ -8,13 +8,15 @@ public class GridMap : MonoBehaviour
     public Vector2 cellSize;
     public GridMapHighlighter gridHighlighter;
 
-    private List<GridObject> _objects = new List<GridObject>();
+    private GridObject[,] _objects;
     private float _groundPoint;
     private GridMapLogic _logic;
 
 
     public void Awake()
     {
+        _objects = new GridObject[size.y, size.x];
+
         gridHighlighter.GridSize = size;
         transform.localScale = new Vector3(cellSize.x * size.x, 1, cellSize.y * size.y);
         _groundPoint = transform.position.y + transform.localScale.y / 2;
@@ -29,30 +31,51 @@ public class GridMap : MonoBehaviour
 
         Vector3 pos = _logic.CellRectToVector(cellRect);
         obj.transform.position = new Vector3(pos.x, _groundPoint, pos.z);
-        _objects.Add(obj);
+        for (int x = cellRect.start.x; x < cellRect.end.x + cellRect.Size.x; x++)
+        {
+            for (int y = cellRect.start.y; y < cellRect.end.y + cellRect.Size.y; y++)
+            {
+                _objects[y, x] = obj;
+            }
+        }
+        obj.PlaceBuilding(this, cellRect);
     }
 
     public bool IsCellRectFree(CellRect cellRect)
     {
-        foreach (var obj in _objects)
+        for (int x = cellRect.start.x; x < cellRect.end.x + cellRect.Size.x; x++)
         {
-            CellRect objRect = new CellRect(new Cell(0, 0), obj.size);
-            if (cellRect.Overlaps(objRect))
-                return false;
+            for (int y = cellRect.start.y; y < cellRect.end.y + cellRect.Size.y; y++)
+            {
+                if (_objects[y, x] != null)
+                    return false;
+            }
         }
         return true;
     }
 
     public void RemoveObject(GridObject obj)
     {
-        _objects.Remove(obj);
+        for (int x = 0; x < size.x; x++)
+        {
+            for (int y = 0; y < size.y; y++)
+            {
+                if (_objects[x, y] == obj)
+                    _objects[x, y] = null;
+            }
+        }
     }
+
+    public GridObject GetObjectAtCell(Cell cell) => _objects[cell.y, cell.x];
+
+
 
     public Cell VectorToCell(Vector3 cell) => _logic.VectorToCell(cell);
     public Cell VectorToCellClamped(Vector3 cell) => _logic.VectorToCellClamped(cell);
     public Vector3 CellToVector(Cell cell) => _logic.CellToVector(cell);
     public Vector3 CellToVectorClamped(Cell cell) => _logic.CellToVectorClamped(cell);
     public Vector3 CellRectToVector(CellRect cellRect) => _logic.CellRectToVector(cellRect);
+    public CellRect VectorToCellRect(Vector3 vector, Cell size) => _logic.VectorToCellRect(vector, size);
 }
 
 public class GridObjectPlacementException : Exception { }

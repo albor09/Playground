@@ -119,6 +119,18 @@ public struct Cell
         this.y = y;
     }
 
+    public static Cell DirectionToCell(int direction)
+    {
+        switch (direction)
+        {
+            case 0: return new Cell(0, -1); // N
+            case 1: return new Cell(1, 0); // E
+            case 2: return new Cell(0, 1); // S
+            case 3: return new Cell(-1, 0); // W
+            default: throw new ArgumentException("Direction must be between 0 and 3");
+        }
+    }
+
     public static Cell operator +(Cell a, Cell b)
     {
         return new Cell(a.x + b.x, a.y + b.y);
@@ -173,6 +185,7 @@ public struct Cell
     {
         return new Vector2(cell.x, cell.y);
     }
+
 }
 
 public struct CellRect
