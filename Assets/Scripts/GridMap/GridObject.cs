@@ -3,6 +3,7 @@ using UnityEngine;
 public class GridObject : MonoBehaviour
 {
     public Cell size;
+    public float Health => health;
     [SerializeField] private float health;
 
     public System.Action OnBuildingPlaced;
@@ -30,4 +31,9 @@ public class GridObject : MonoBehaviour
     {
         // Implementation for taking damage
     }
+}
+
+public interface IBuildingInitialize
+{
+    void InitializeBuilding();
 }

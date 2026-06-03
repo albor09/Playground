@@ -31,9 +31,9 @@ public class GridMap : MonoBehaviour
 
         Vector3 pos = _logic.CellRectToVector(cellRect);
         obj.transform.position = new Vector3(pos.x, _groundPoint, pos.z);
-        for (int x = cellRect.start.x; x < cellRect.end.x + cellRect.Size.x; x++)
+        for (int x = cellRect.start.x; x < cellRect.start.x + cellRect.Size.x; x++)
         {
-            for (int y = cellRect.start.y; y < cellRect.end.y + cellRect.Size.y; y++)
+            for (int y = cellRect.start.y; y < cellRect.start.y + cellRect.Size.y; y++)
             {
                 _objects[y, x] = obj;
             }
@@ -43,9 +43,9 @@ public class GridMap : MonoBehaviour
 
     public bool IsCellRectFree(CellRect cellRect)
     {
-        for (int x = cellRect.start.x; x < cellRect.end.x + cellRect.Size.x; x++)
+        for (int x = cellRect.start.x; x < cellRect.start.x + cellRect.Size.x; x++)
         {
-            for (int y = cellRect.start.y; y < cellRect.end.y + cellRect.Size.y; y++)
+            for (int y = cellRect.start.y; y < cellRect.start.y + cellRect.Size.y; y++)
             {
                 if (_objects[y, x] != null)
                     return false;
@@ -66,7 +66,12 @@ public class GridMap : MonoBehaviour
         }
     }
 
-    public GridObject GetObjectAtCell(Cell cell) => _objects[cell.y, cell.x];
+    public GridObject GetObjectAtCell(Cell cell)
+    {
+        if (cell.x < 0 || cell.x >= size.x || cell.y < 0 || cell.y >= size.y)
+            return null;
+        return _objects[cell.y, cell.x];
+    }
 
 
 

@@ -1,9 +1,21 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class ObjectPlacer : MonoBehaviour
 {
-    [SerializeField] private GridObject objectPrefab;
+
+    public int SelectedInd => _selectedInd;
+    private int _selectedInd;
+
+    private Inventory _inventory;
+
+    public event System.Action<int> OnSelectedIndChange;
+
+    void Awake()
+    {
+        _inventory = GetComponent<Inventory>();
+    }
 
     void Update()
     {
@@ -14,25 +26,28 @@ public class ObjectPlacer : MonoBehaviour
             var map = raycaster.TargetMap;
             if (cell != null && map != null && raycaster.TargetPoint != null)
             {
-                CellRect cellRect = map.VectorToCellRect(raycaster.TargetPoint.Value, objectPrefab.size);
-                StartCoroutine(DelayedPlace(objectPrefab, map, cellRect));
+                var itemStack = _inventory.GetItemStacksAtSlot(_selectedInd);
+                if (itemStack != null && itemStack.quantity > 0)
+                {
+                    if (itemStack.item is SpawnOnlyItem spawnItem)
+                    {
+                        if (!spawnItem.CanUse(map, raycaster.TargetPoint.Value, cell.Value)) return;
+                        spawnItem.Use(map, raycaster.TargetPoint.Value, cell.Value);
+                        _inventory.RemoveItemAtIndex(_selectedInd, 1);
+                    }
+                }
             }
         }
-    }
 
-    IEnumerator DelayedPlace(GridObject obj, GridMap map, CellRect cellRect)
-    {
-        var building = Instantiate(obj).GetComponent<GridObject>();
-        yield return new WaitForSeconds(0.1f); // Wait one frame to ensure the object is initialized
-        try
+        if (Input.GetKeyDown(KeyCode.Q))
         {
-            map.PlaceObject(building, cellRect);
-            building.gameObject.SetActive(true);
+            _selectedInd = (_selectedInd - 1 + _inventory.MaxSlots) % _inventory.MaxSlots;
+            OnSelectedIndChange?.Invoke(_selectedInd);
         }
-        catch (GridObjectPlacementException)
+        else if (Input.GetKeyDown(KeyCode.E))
         {
-            Destroy(building.gameObject);
-            yield break;
+            _selectedInd = (_selectedInd + 1) % _inventory.MaxSlots;
+            OnSelectedIndChange?.Invoke(_selectedInd);
         }
     }
 }

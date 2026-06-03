@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Wall : MonoBehaviour
+public class Wall : MonoBehaviour, IBuildingInitialize
 {
     [SerializeField] private Transform wallSingle;
     [SerializeField] private Transform wallStraight;
@@ -16,7 +16,8 @@ public class Wall : MonoBehaviour
 
     private GridObject _gridObject;
 
-    void Awake()
+
+    public void InitializeBuilding()
     {
         _gridObject = GetComponent<GridObject>();
         _gridObject.OnBuildingPlaced += _OnBuildingPlaced;

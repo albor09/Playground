@@ -66,18 +66,5 @@ public class TurretElevator : MonoBehaviour
         tower.localPosition = targetPosition;
     }
 
-
-    void Update()
-    {
-        // Debug controls for testing
-        if (Input.GetKeyDown(KeyCode.W))
-        {
-            RaiseTower();
-        }
-        else if (Input.GetKeyDown(KeyCode.S))
-        {
-            LowerTower();
-        }
-    }
 }
 

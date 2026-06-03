@@ -32,15 +32,5 @@ public class TurretRotator : MonoBehaviour
             _currentRotation = Mathf.MoveTowardsAngle(_currentRotation, _targetRotation, rotationSpeed * Time.deltaTime);
             tower.localEulerAngles = new Vector3(tower.localEulerAngles.x, _currentRotation, tower.localEulerAngles.z);
         }
-
-
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
-        {
-            RotateTo(_targetRotation - 45f);
-        }
-        else if (Input.GetKeyDown(KeyCode.RightArrow))
-        {
-            RotateTo(_targetRotation + 45f);
-        }
     }
 }
