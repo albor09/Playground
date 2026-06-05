@@ -16,7 +16,7 @@ MonoBehaviour:
   ItemName: Wall
   Description: wall lol
   StackSize: 512
-  Icon: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 18cad02ebe91d314f9d81aa200ce08a0, type: 3}
   ItemType: 1
   buildingPrefab: {fileID: 4827244100086226349, guid: 39f055100569392459983270802b64c9, type: 3}
   ghostPrefab: {fileID: 0}
