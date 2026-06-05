@@ -1,13 +1,16 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlotUI : MonoBehaviour
+public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] private TMP_Text countText;
     [SerializeField] private Image iconImage;
 
     [SerializeField] private Image selectionHighlight;
+
+    public event System.Action<InventorySlotUI> OnClicked;
 
     private ItemStack _itemStack;
 
@@ -31,10 +34,10 @@ public class InventorySlotUI : MonoBehaviour
     public bool IsSelected { get => _isSelected; set { _isSelected = value; _UpdateSelected(); } }
     void _UpdateItemStack()
     {
-        countText.text = _itemStack.quantity > 1 ? _itemStack.quantity.ToString() : "";
-        if (_itemStack.item.prototype.icon != null)
+        countText.text = _itemStack.Quantity > 1 ? _itemStack.Quantity.ToString() : "";
+        if (_itemStack.item.Icon != null)
         {
-            iconImage.sprite = _itemStack.item.prototype.icon;
+            iconImage.sprite = _itemStack.item.Icon;
             iconImage.enabled = true;
         }
     }
@@ -49,5 +52,10 @@ public class InventorySlotUI : MonoBehaviour
     private void _UpdateSelected()
     {
         selectionHighlight.enabled = _isSelected;
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        OnClicked?.Invoke(this);
     }
 }

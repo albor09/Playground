@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Inventory : MonoBehaviour
@@ -14,60 +15,42 @@ public class Inventory : MonoBehaviour
         _itemStacks = new ItemStack[maxSlots];
     }
 
-    public int AddItem(Item item, int quantity)
+    public int AddItem(ItemStack itemStack)
     {
-        int remainingQuantity = quantity;
-        for (int i = 0; i < _itemStacks.Length; i++)
-        {
-            if (_itemStacks[i] != null
-                && _itemStacks[i].item.Equals(item)
-                    && _itemStacks[i].quantity < item.prototype.stackSize)
-            {
-                int spaceLeft = item.prototype.stackSize - _itemStacks[i].quantity;
-                int toAdd = Mathf.Min(spaceLeft, remainingQuantity);
-                _itemStacks[i].quantity += toAdd;
-                remainingQuantity -= toAdd;
-                if (remainingQuantity <= 0)
-                {
-                    OnInventoryChanged?.Invoke();
-                    return 0;
-                }
-            }
-
-        }
+        ItemStack remaining = itemStack.Clone() as ItemStack;
         for (int i = 0; i < _itemStacks.Length; i++)
         {
             if (_itemStacks[i] == null)
             {
-                int toAdd = Mathf.Min(item.prototype.stackSize, remainingQuantity);
-                _itemStacks[i] = new ItemStack(item, toAdd);
-                remainingQuantity -= toAdd;
-                if (remainingQuantity <= 0)
+                _itemStacks[i] = itemStack;
+                OnInventoryChanged?.Invoke();
+                return 0; // All items added
+            }
+            else if (_itemStacks[i].Equals(itemStack) && !_itemStacks[i].IsFull)
+            {
+                remaining = _itemStacks[i].Add(remaining);
+                if (remaining.IsEmpty)
                 {
                     OnInventoryChanged?.Invoke();
                     return 0; // All items added
                 }
             }
-
-
         }
-        return remainingQuantity; // Not enough space, return remaining quantity
-
+        OnInventoryChanged?.Invoke();
+        return remaining.Quantity; // Not enough space to add all items
     }
 
-    public int RemoveItem(Item item, int quantity)
+    public int RemoveItem(ItemStack itemStack)
     {
-        int remainingQuantity = quantity;
+        ItemStack remaining = itemStack.Clone() as ItemStack;
         for (int i = 0; i < _itemStacks.Length; i++)
         {
-            if (_itemStacks[i] != null && _itemStacks[i].item.Equals(item))
+            if (_itemStacks[i] != null && _itemStacks[i].Equals(itemStack))
             {
-                int toRemove = Mathf.Min(_itemStacks[i].quantity, remainingQuantity);
-                _itemStacks[i].quantity -= toRemove;
-                remainingQuantity -= toRemove;
-                if (_itemStacks[i].quantity <= 0)
+                remaining = _itemStacks[i].Subtract(remaining);
+                if (_itemStacks[i].IsEmpty)
                     _itemStacks[i] = null; // Clear the slot    
-                if (remainingQuantity <= 0)
+                if (remaining.IsEmpty)
                 {
                     OnInventoryChanged?.Invoke();
                     return 0; // All items removed
@@ -75,22 +58,23 @@ public class Inventory : MonoBehaviour
             }
         }
         OnInventoryChanged?.Invoke();
-        return remainingQuantity; // Not enough items to remove
+        return remaining.Quantity; // Not enough items to remove
     }
 
-    public int RemoveItemAtIndex(int index, int quantity)
+    public int RemoveItemAtIndex(ItemStack itemStack, int index)
     {
-        if (index < 0 || index >= _itemStacks.Length || _itemStacks[index] == null)
-            return quantity; // Invalid index or empty slot
+        if (index < 0 || index >= _itemStacks.Length || _itemStacks[index] == null || !_itemStacks[index].Equals(itemStack))
+            return itemStack.Quantity; // Invalid index or empty slot or different item
 
-        int toRemove = Mathf.Min(_itemStacks[index].quantity, quantity);
-        _itemStacks[index].quantity -= toRemove;
-        if (_itemStacks[index].quantity <= 0)
+        ItemStack remaining = _itemStacks[index].Subtract(itemStack);
+        if (_itemStacks[index].IsEmpty)
             _itemStacks[index] = null; // Clear the slot
 
         OnInventoryChanged?.Invoke();
-        return quantity - toRemove; // Return remaining quantity that couldn't be removed
+        return remaining.Quantity; // Return remaining quantity that couldn't be removed
     }
+
+
 
 
     public ItemStack GetItemStacksAtSlot(int slot)
@@ -99,17 +83,20 @@ public class Inventory : MonoBehaviour
             return null;
         return _itemStacks[slot];
     }
-}
 
-public class ItemStack
-{
-    public readonly Item item;
-    public int quantity;
-
-
-    public ItemStack(Item item, int quantity)
+    public static void TransferItem(Inventory from, Inventory to, ItemStack itemStack)
     {
-        this.item = item;
-        this.quantity = quantity;
+        int removed = from.RemoveItem(itemStack);
+        if (removed > 0)
+        {
+            int notAdded = to.AddItem(new RegularItemStack(itemStack.item, removed));
+            if (notAdded > 0)
+            {
+                from.AddItem(new RegularItemStack(itemStack.item, notAdded)); // Return items that couldn't be added
+            }
+        }
     }
 }
+
+
+

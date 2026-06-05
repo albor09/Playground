@@ -10,6 +10,9 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private GameObject slotPrefab;
     [SerializeField] private Transform slotsParent;
 
+    public event Action<int> OnSelectedSlotChange;
+    public event Action<int, Inventory> OnInventorySlotCkicked;
+
     private List<InventorySlotUI> _slots;
     private int _selectedSlotInd = -1;
 
@@ -69,6 +72,10 @@ public class InventoryUI : MonoBehaviour
             {
                 var slotObj = Instantiate(slotPrefab, slotsParent);
                 var slotUI = slotObj.GetComponent<InventorySlotUI>();
+                slotObj.GetComponent<InventorySlotUI>().OnClicked += (tqwe) =>
+               {
+                   OnInventorySlotCkicked?.Invoke(i, inventory);
+               };
                 _slots.Add(slotUI);
             }
         }

@@ -27,13 +27,14 @@ public class ObjectPlacer : MonoBehaviour
             if (cell != null && map != null && raycaster.TargetPoint != null)
             {
                 var itemStack = _inventory.GetItemStacksAtSlot(_selectedInd);
-                if (itemStack != null && itemStack.quantity > 0)
+                if (itemStack != null && itemStack.Quantity > 0)
                 {
-                    if (itemStack.item is SpawnOnlyItem spawnItem)
+                    if (itemStack.item is SingleUseItem item)
                     {
-                        if (!spawnItem.CanUse(map, raycaster.TargetPoint.Value, cell.Value)) return;
-                        spawnItem.Use(map, raycaster.TargetPoint.Value, cell.Value);
-                        _inventory.RemoveItemAtIndex(_selectedInd, 1);
+                        if (!item.CanUse(new ItemUseContext(itemStack, _selectedInd, map, raycaster.TargetPoint.Value, cell.Value))) return;
+                        var result = item.Use(new ItemUseContext(itemStack, _selectedInd, map, raycaster.TargetPoint.Value, cell.Value));
+                        if (result)
+                            _inventory.RemoveItemAtIndex(item.CreateItemStack(1), _selectedInd);
                     }
                 }
             }
