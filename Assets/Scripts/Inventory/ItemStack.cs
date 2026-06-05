@@ -95,12 +95,14 @@ public class BuildingItemStack : RegularItemStack
 
     override public ItemStack Add(ItemStack other)
     {
+        int prevQuantity = this.Quantity;
         var addRemaining = base.Add(other);
         int added = other.Quantity - addRemaining.Quantity;
         if (added > 0)
         {
+            var otherHealthPercentage = (other as BuildingItemStack).buildingHealthPercentage;
             // If items were added, we can average the health percentages
-            this.buildingHealthPercentage = (this.buildingHealthPercentage * this.Quantity + (other as BuildingItemStack).buildingHealthPercentage * added) / this.Quantity;
+            this.buildingHealthPercentage = (this.buildingHealthPercentage * prevQuantity + otherHealthPercentage * added) / this.Quantity;
         }
         return addRemaining;
     }
