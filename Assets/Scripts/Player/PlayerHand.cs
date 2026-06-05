@@ -7,7 +7,15 @@ public class PlayerHand : MonoBehaviour
     [SerializeField] private InventoryUI inventoryUI;
     [SerializeField] private InventorySlotUI slot;
 
+    [SerializeField] private Vector2 itemOffset;
+
+    public Action<ItemStack> OnItemInHandChanged;
+
     private Inventory src;
+    private RectTransform slotRectTransform;
+
+    public ItemStack ItemInHand => _inventory.GetItemStacksAtSlot(0);
+    public Inventory Inventory => _inventory;
 
     void Awake()
     {
@@ -17,6 +25,8 @@ public class PlayerHand : MonoBehaviour
         }
         _inventory.OnInventoryChanged += _UpdateSlot;
         inventoryUI.OnInventorySlotCkicked += _OnInventorySlotClicked;
+
+        slotRectTransform = slot.GetComponent<RectTransform>();
     }
 
     private void _OnInventorySlotClicked(int index, Inventory inventory)
@@ -26,6 +36,9 @@ public class PlayerHand : MonoBehaviour
         if (itemStack != null)
         {
             Inventory.TransferItem(inventory, _inventory, itemStack);
+            src = inventory;
+            _UpdateSlot();
+            OnItemInHandChanged?.Invoke(itemStack);
         }
     }
 
@@ -42,6 +55,7 @@ public class PlayerHand : MonoBehaviour
         if (itemStack != null)
         {
             Inventory.TransferItem(_inventory, src, itemStack);
+            OnItemInHandChanged?.Invoke(itemStack);
         }
     }
 
@@ -54,5 +68,12 @@ public class PlayerHand : MonoBehaviour
                 _RemoveItemInHand();
             }
         }
+        var slot = _inventory.GetItemStacksAtSlot(0);
+        if (slot != null)
+        {
+            var mousePos = Input.mousePosition;
+            slotRectTransform.position = mousePos + new Vector3(itemOffset.x, itemOffset.y, 0);
+        }
     }
+
 }

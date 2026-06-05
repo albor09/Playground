@@ -19,7 +19,6 @@ public class InventoryUI : MonoBehaviour
     private void Awake()
     {
         inventory.OnInventoryChanged += UpdateInventortSlotsUI;
-        objectPlacer.OnSelectedIndChange += _UpdateSelectedSlot;
     }
 
     private void _UpdateSelectedSlot(int index)
@@ -72,9 +71,10 @@ public class InventoryUI : MonoBehaviour
             {
                 var slotObj = Instantiate(slotPrefab, slotsParent);
                 var slotUI = slotObj.GetComponent<InventorySlotUI>();
+                var li = i; // Local copy for the lambda
                 slotObj.GetComponent<InventorySlotUI>().OnClicked += (tqwe) =>
                {
-                   OnInventorySlotCkicked?.Invoke(i, inventory);
+                   OnInventorySlotCkicked?.Invoke(li, inventory);
                };
                 _slots.Add(slotUI);
             }

@@ -92,5 +92,17 @@ public class BuildingItemStack : RegularItemStack
         && ((this.buildingHealthPercentage != 1 && otherBuildingStack.buildingHealthPercentage != 1)
             || (this.buildingHealthPercentage == 1 && otherBuildingStack.buildingHealthPercentage == 1));
     }
+
+    override public ItemStack Add(ItemStack other)
+    {
+        var addRemaining = base.Add(other);
+        int added = other.Quantity - addRemaining.Quantity;
+        if (added > 0)
+        {
+            // If items were added, we can average the health percentages
+            this.buildingHealthPercentage = (this.buildingHealthPercentage * this.Quantity + (other as BuildingItemStack).buildingHealthPercentage * added) / this.Quantity;
+        }
+        return addRemaining;
+    }
 }
 

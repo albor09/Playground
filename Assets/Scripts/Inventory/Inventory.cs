@@ -86,13 +86,17 @@ public class Inventory : MonoBehaviour
 
     public static void TransferItem(Inventory from, Inventory to, ItemStack itemStack)
     {
-        int removed = from.RemoveItem(itemStack);
-        if (removed > 0)
+        var stack = itemStack.Clone() as ItemStack;
+        int RemovalRemaining = from.RemoveItem(stack);
+        int toAdd = stack.Quantity - RemovalRemaining;
+        if (toAdd > 0)
         {
-            int notAdded = to.AddItem(new RegularItemStack(itemStack.item, removed));
-            if (notAdded > 0)
+            stack.Quantity = toAdd;
+            int addRemaining = to.AddItem(stack);
+            if (addRemaining > 0)
             {
-                from.AddItem(new RegularItemStack(itemStack.item, notAdded)); // Return items that couldn't be added
+                stack.Quantity = addRemaining;
+                from.AddItem(stack);
             }
         }
     }

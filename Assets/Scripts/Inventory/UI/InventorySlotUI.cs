@@ -3,12 +3,14 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
+public class InventorySlotUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text countText;
     [SerializeField] private Image iconImage;
 
     [SerializeField] private Image selectionHighlight;
+
+    [SerializeField] private EventTrigger eventTrigger;
 
     public event System.Action<InventorySlotUI> OnClicked;
 
@@ -32,6 +34,14 @@ public class InventorySlotUI : MonoBehaviour, IPointerClickHandler
     }
     private bool _isSelected;
     public bool IsSelected { get => _isSelected; set { _isSelected = value; _UpdateSelected(); } }
+
+    void Awake()
+    {
+        var entry = new EventTrigger.Entry { eventID = EventTriggerType.PointerClick };
+        entry.callback.AddListener((data) => { OnPointerClick((PointerEventData)data); });
+        eventTrigger.triggers.Add(entry);
+    }
+
     void _UpdateItemStack()
     {
         countText.text = _itemStack.Quantity > 1 ? _itemStack.Quantity.ToString() : "";

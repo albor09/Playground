@@ -21,18 +21,18 @@ public class Player : MonoBehaviour
         Instance = this;
     }
 
-    // void OnGUI()
-    // {
-    //     if (GUI.Button(new Rect(10, 10, 100, 30), "Add 10 walls"))
-    //     {
-    //         var stack = ItemRegistry.Instance.GetItemByTag("wall").CreateItemStack(10) as BuildingItemStack;
-    //         Inventory.AddItem(stack);
-    //     }
-    //     if (GUI.Button(new Rect(10, 40, 100, 30), "Add 10 walls with halth hp"))
-    //     {
-    //         var stack = ItemRegistry.Instance.GetItemByTag("wall").CreateItemStack(10) as BuildingItemStack;
-    //         stack.buildingHealthPercentage = 0.5f;
-    //         Inventory.AddItem(stack);
-    //     }
-    // }
+    void OnGUI()
+    {
+        if (GUI.Button(new Rect(10, 10, 100, 30), "Add 10 walls"))
+        {
+            var stack = ItemRegistry.Instance.GetItemByTag("wall").CreateItemStack(10) as BuildingItemStack;
+            Inventory.AddItem(stack);
+        }
+        if (GUI.Button(new Rect(10, 40, 100, 30), "Add 10 walls with halth hp"))
+        {
+            var stack = ItemRegistry.Instance.GetItemByTag("wall").CreateItemStack(10) as BuildingItemStack;
+            stack.buildingHealthPercentage = 0.5f;
+            Inventory.AddItem(stack);
+        }
+    }
 }

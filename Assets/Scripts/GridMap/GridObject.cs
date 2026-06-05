@@ -3,8 +3,15 @@ using UnityEngine;
 public class GridObject : MonoBehaviour
 {
     public Cell size;
-    public float Health => health;
-    [SerializeField] private float health;
+    public float Health { get => _health; set => _health = Mathf.Clamp(value, 0, _maxHealth); }
+    [SerializeField] private float _health;
+    public float MaxHealth => _maxHealth;
+    [SerializeField] private float _maxHealth;
+    public Item item;
+
+
+    public float HealthPercentage => _health / _maxHealth;
+
 
     public System.Action OnBuildingPlaced;
     public System.Action OnBuildingDestroyed;
@@ -26,6 +33,7 @@ public class GridObject : MonoBehaviour
     {
         OnBuildingDestroyed?.Invoke();
     }
+
 
     public void TakeDamage(int damage)
     {

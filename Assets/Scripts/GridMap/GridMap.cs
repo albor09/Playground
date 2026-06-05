@@ -64,6 +64,7 @@ public class GridMap : MonoBehaviour
                     _objects[x, y] = null;
             }
         }
+        obj.DestroyBuilding();
     }
 
     public GridObject GetObjectAtCell(Cell cell)

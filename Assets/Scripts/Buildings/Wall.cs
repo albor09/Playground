@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Wall : MonoBehaviour, IBuildingInitialize
@@ -21,6 +22,20 @@ public class Wall : MonoBehaviour, IBuildingInitialize
     {
         _gridObject = GetComponent<GridObject>();
         _gridObject.OnBuildingPlaced += _OnBuildingPlaced;
+        _gridObject.OnBuildingDestroyed += _OnBuildingDestroyed;
+    }
+
+    private void _OnBuildingDestroyed()
+    {
+        for (int i = 0; i < 4; i++)
+        {
+            Cell neighborCell = _gridObject.CellRect.start + Cell.DirectionToCell(i);
+            GridObject neighborObj = _gridObject.Map.GetObjectAtCell(neighborCell);
+            if (neighborObj != null && neighborObj.TryGetComponent(out Wall neighborWall))
+            {
+                neighborWall.UpdateWall();
+            }
+        }
     }
 
     public void UpdateWall()

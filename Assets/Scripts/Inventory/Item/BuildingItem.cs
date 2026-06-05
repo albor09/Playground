@@ -21,10 +21,14 @@ public class BuildingItem : SingleUseItem
         if (!context.gridMap.IsCellRectFree(cellRect)) return false;
 
         var building = GameObject.Instantiate(buildingPrefab);
+        building.Health = building.MaxHealth * (context.itemStack as BuildingItemStack).buildingHealthPercentage;
         building.GetComponents<IBuildingInitialize>().ToList().ForEach(i => i.InitializeBuilding());
         try
         {
             context.gridMap.PlaceObject(building, cellRect);
+            var stack = context.itemStack.Clone() as ItemStack;
+            stack.Quantity = 1;
+            context.inventory.RemoveItemAtIndex(stack, context.inventorySlotIndex);
         }
         catch (GridObjectPlacementException)
         {

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,50 +6,74 @@ using UnityEngine;
 public class ObjectPlacer : MonoBehaviour
 {
 
-    public int SelectedInd => _selectedInd;
-    private int _selectedInd;
-
-    private Inventory _inventory;
-
-    public event System.Action<int> OnSelectedIndChange;
+    [SerializeField] private PlayerHand playerHand;
 
     void Awake()
     {
-        _inventory = GetComponent<Inventory>();
+        playerHand.OnItemInHandChanged += _OnItemInHandChanged;
+    }
+
+    private void _OnItemInHandChanged(ItemStack stack)
+    {
+
     }
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            var raycaster = Player.Instance.Raycaster;
-            var cell = raycaster.TargetCell;
-            var map = raycaster.TargetMap;
-            if (cell != null && map != null && raycaster.TargetPoint != null)
-            {
-                var itemStack = _inventory.GetItemStacksAtSlot(_selectedInd);
-                if (itemStack != null && itemStack.Quantity > 0)
-                {
-                    if (itemStack.item is SingleUseItem item)
-                    {
-                        if (!item.CanUse(new ItemUseContext(itemStack, _selectedInd, map, raycaster.TargetPoint.Value, cell.Value))) return;
-                        var result = item.Use(new ItemUseContext(itemStack, _selectedInd, map, raycaster.TargetPoint.Value, cell.Value));
-                        if (result)
-                            _inventory.RemoveItemAtIndex(item.CreateItemStack(1), _selectedInd);
-                    }
-                }
-            }
-        }
+        _CheckPlacement();
+        _CheckDestruction();
+    }
 
-        if (Input.GetKeyDown(KeyCode.Q))
+    void _CheckPlacement()
+    {
+        var itemStack = playerHand.ItemInHand;
+        if (itemStack == null) return;
+        bool isHeld = Input.GetMouseButton(0);
+        bool isClicked = Input.GetMouseButtonDown(0);
+        if (!isClicked && !isHeld) return;
+
+        var raycaster = Player.Instance.Raycaster;
+        var cell = raycaster.TargetCell;
+        var map = raycaster.TargetMap;
+        if (cell == null || map == null || raycaster.TargetPoint == null) return;
+
+        var iteUseContext = new ItemUseContext(itemStack, playerHand.Inventory, 0, map, raycaster.TargetPoint.Value, cell.Value);
+        if (itemStack.item is SingleUseItem item && isClicked)
         {
-            _selectedInd = (_selectedInd - 1 + _inventory.MaxSlots) % _inventory.MaxSlots;
-            OnSelectedIndChange?.Invoke(_selectedInd);
+            if (!item.CanUse(iteUseContext)) return;
+            item.Use(iteUseContext);
         }
-        else if (Input.GetKeyDown(KeyCode.E))
+    }
+
+    void _CheckDestruction()
+    {
+        var raycaster = Player.Instance.Raycaster;
+        var cell = raycaster.TargetCell;
+        var map = raycaster.TargetMap;
+        if (cell == null || map == null) return;
+
+        if (Input.GetMouseButtonDown(1))
         {
-            _selectedInd = (_selectedInd + 1) % _inventory.MaxSlots;
-            OnSelectedIndChange?.Invoke(_selectedInd);
+            var obj = map.GetObjectAtCell(cell.Value);
+            if (obj == null) return;
+
+            var item = obj.item;
+            Debug.LogWarning($"No Item associated with the object {obj.name}");
+            if (item == null) return;
+
+            var stack = item.CreateItemStack(1) as BuildingItemStack;
+            stack.buildingHealthPercentage = obj.HealthPercentage;
+
+            map.RemoveObject(obj);
+            Destroy(obj.gameObject);
+            if (playerHand.ItemInHand != null && playerHand.ItemInHand.Equals(stack))
+            {
+                playerHand.Inventory.AddItem(stack);
+            }
+            else
+            {
+                Player.Instance.Inventory.AddItem(stack);
+            }
         }
     }
 }

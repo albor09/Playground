@@ -265,7 +265,9 @@ MonoBehaviour:
   size:
     x: 1
     y: 1
-  health: 250
+  _health: 250
+  _maxHealth: 250
+  item: {fileID: 11400000, guid: f7eb52da8f60a6c449836e8faaae23ae, type: 2}
 --- !u!114 &2990289094520108945
 MonoBehaviour:
   m_ObjectHideFlags: 0
