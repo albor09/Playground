@@ -8,6 +8,8 @@ public class ObjectPlacer : MonoBehaviour
 
     [SerializeField] private PlayerHand playerHand;
 
+    private GridObject _currentGhost;
+
     void Awake()
     {
         playerHand.OnItemInHandChanged += _OnItemInHandChanged;
@@ -15,13 +17,32 @@ public class ObjectPlacer : MonoBehaviour
 
     private void _OnItemInHandChanged(ItemStack stack)
     {
+        if (stack == null)
+        {
+            if (_currentGhost != null) Destroy(_currentGhost.gameObject);
+            return;
+        }
 
+        if (stack.item is BuildingItem item)
+        {
+            if (_currentGhost != null) Destroy(_currentGhost.gameObject);
+
+            if (item.ghostPrefab == null)
+            {
+                Debug.LogError($"The item {item.name} does not have a ghost prefab.");
+            }
+            else
+            {
+                _currentGhost = Instantiate(item.ghostPrefab, new Vector3(0, -10, 0), Quaternion.identity);
+            }
+        }
     }
 
     void Update()
     {
         _CheckPlacement();
         _CheckDestruction();
+        _MoveGhost();
     }
 
     void _CheckPlacement()
@@ -66,14 +87,28 @@ public class ObjectPlacer : MonoBehaviour
 
             map.RemoveObject(obj);
             Destroy(obj.gameObject);
+            // TODO: Move from manual merge check and all cases handling
             if (playerHand.ItemInHand != null && playerHand.ItemInHand.Equals(stack))
             {
-                playerHand.Inventory.AddItem(stack);
+                var remaining = playerHand.Inventory.AddItem(stack);
             }
             else
             {
                 Player.Instance.Inventory.AddItem(stack);
             }
         }
+    }
+
+    void _MoveGhost()
+    {
+        if (_currentGhost == null) return;
+
+        var raycaster = Player.Instance.Raycaster;
+        var cell = raycaster.TargetCell;
+        var point = raycaster.TargetPoint;
+        var map = raycaster.TargetMap;
+        if (cell == null || map == null || point == null) return;
+
+        _currentGhost.transform.position = map.CellRectToVector(map.VectorToCellRect(raycaster.TargetPoint.Value, _currentGhost.size));
     }
 }

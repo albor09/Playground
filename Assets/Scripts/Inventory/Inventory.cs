@@ -40,6 +40,34 @@ public class Inventory : MonoBehaviour
         return remaining.Quantity; // Not enough space to add all items
     }
 
+    public int AddItemAtIndex(ItemStack itemStack, int index)
+    {
+        if (index < 0 || index >= _itemStacks.Length)
+            return itemStack.Quantity; // Invalid index
+
+        if (_itemStacks[index] == null)
+        {
+            _itemStacks[index] = itemStack;
+            OnInventoryChanged?.Invoke();
+            return 0; // All items added
+        }
+        else if (_itemStacks[index].Equals(itemStack) && !_itemStacks[index].IsFull)
+        {
+            ItemStack remaining = _itemStacks[index].Add(itemStack);
+            if (remaining.IsEmpty)
+            {
+                OnInventoryChanged?.Invoke();
+                return 0; // All items added
+            }
+            else
+            {
+                OnInventoryChanged?.Invoke();
+                return remaining.Quantity; // Not enough space to add all items
+            }
+        }
+        return itemStack.Quantity; // Slot occupied by a different item
+    }
+
     public int RemoveItem(ItemStack itemStack)
     {
         ItemStack remaining = itemStack.Clone() as ItemStack;
@@ -79,26 +107,42 @@ public class Inventory : MonoBehaviour
 
     public ItemStack GetItemStacksAtSlot(int slot)
     {
-        if (slot < 0 || slot >= _itemStacks.Length)
+        if (slot < 0 || slot >= _itemStacks.Length || _itemStacks[slot] == null)
             return null;
-        return _itemStacks[slot];
+        return _itemStacks[slot].Clone() as ItemStack;
     }
 
-    public static void TransferItem(Inventory from, Inventory to, ItemStack itemStack)
+    public static void TransferItem(Inventory from, Inventory to, ItemStack itemStack, int fromIndex = -1, int toIndex = -1)
     {
         var stack = itemStack.Clone() as ItemStack;
-        int RemovalRemaining = from.RemoveItem(stack);
+        int RemovalRemaining = fromIndex != -1 ? from.RemoveItemAtIndex(stack, fromIndex) : from.RemoveItem(stack);
         int toAdd = stack.Quantity - RemovalRemaining;
         if (toAdd > 0)
         {
             stack.Quantity = toAdd;
-            int addRemaining = to.AddItem(stack);
+            int addRemaining = toIndex != -1 ? to.AddItemAtIndex(stack, toIndex) : to.AddItem(stack);
             if (addRemaining > 0)
             {
                 stack.Quantity = addRemaining;
                 from.AddItem(stack);
             }
         }
+    }
+
+    public static void SwapItems(Inventory inv1, Inventory inv2, int index1, int index2)
+    {
+        var stack1 = inv1.GetItemStacksAtSlot(index1);
+        var stack2 = inv2.GetItemStacksAtSlot(index2);
+
+        if (stack1 != null)
+            inv1.RemoveItemAtIndex(stack1, index1);
+        if (stack2 != null)
+            inv2.RemoveItemAtIndex(stack2, index2);
+
+        if (stack1 != null)
+            inv2.AddItemAtIndex(stack1, index2);
+        if (stack2 != null)
+            inv1.AddItemAtIndex(stack2, index1);
     }
 }
 

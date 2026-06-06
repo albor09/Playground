@@ -78,9 +78,9 @@ public class GridMap : MonoBehaviour
 
     public Cell VectorToCell(Vector3 cell) => _logic.VectorToCell(cell);
     public Cell VectorToCellClamped(Vector3 cell) => _logic.VectorToCellClamped(cell);
-    public Vector3 CellToVector(Cell cell) => _logic.CellToVector(cell);
-    public Vector3 CellToVectorClamped(Cell cell) => _logic.CellToVectorClamped(cell);
-    public Vector3 CellRectToVector(CellRect cellRect) => _logic.CellRectToVector(cellRect);
+    public Vector3 CellToVector(Cell cell) => _logic.CellToVector(cell).WithY(_groundPoint);
+    public Vector3 CellToVectorClamped(Cell cell) => _logic.CellToVectorClamped(cell).WithY(_groundPoint);
+    public Vector3 CellRectToVector(CellRect cellRect) => _logic.CellRectToVector(cellRect).WithY(_groundPoint);
     public CellRect VectorToCellRect(Vector3 vector, Cell size) => _logic.VectorToCellRect(vector, size);
 }
 

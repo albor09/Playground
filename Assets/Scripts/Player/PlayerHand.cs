@@ -32,14 +32,36 @@ public class PlayerHand : MonoBehaviour
     private void _OnInventorySlotClicked(int index, Inventory inventory)
     {
         var itemStack = inventory.GetItemStacksAtSlot(index);
-        _RemoveItemInHand();
-        if (itemStack != null)
+        if (ItemInHand != null)
         {
-            Inventory.TransferItem(inventory, _inventory, itemStack);
+            if (itemStack != null)
+            {
+                if (ItemInHand.Equals(itemStack))
+                {
+                    Inventory.TransferItem(_inventory, inventory, ItemInHand, 0, index);
+                }
+                else
+                {
+                    Inventory.SwapItems(inventory, _inventory, index, 0);
+                }
+            }
+            else
+            {
+                Inventory.TransferItem(_inventory, inventory, ItemInHand, 0, index);
+            }
             src = inventory;
-            _UpdateSlot();
-            OnItemInHandChanged?.Invoke(itemStack);
         }
+        else
+        {
+            if (itemStack != null)
+            {
+                Inventory.TransferItem(inventory, _inventory, itemStack, index, 0);
+                src = inventory;
+            }
+        }
+
+        OnItemInHandChanged?.Invoke(itemStack);
+        _UpdateSlot();
     }
 
     private void _UpdateSlot()
@@ -55,7 +77,7 @@ public class PlayerHand : MonoBehaviour
         if (itemStack != null)
         {
             Inventory.TransferItem(_inventory, src, itemStack);
-            OnItemInHandChanged?.Invoke(itemStack);
+            OnItemInHandChanged?.Invoke(null);
         }
     }
 

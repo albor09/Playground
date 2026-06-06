@@ -39,7 +39,7 @@ public class RegularItemStack : ItemStack
 
     public RegularItemStack(Item item, int quantity) : base(item)
     {
-        _quantity = quantity;
+        _quantity = Mathf.Max(0, Mathf.Min(quantity, item.StackSize));
     }
 
 
@@ -73,6 +73,7 @@ public class RegularItemStack : ItemStack
         this.Quantity -= toRemove;
         return new RegularItemStack(item, other.Quantity - toRemove); // Return remaining quantity that couldn't be removed
     }
+
 }
 
 public class BuildingItemStack : RegularItemStack
