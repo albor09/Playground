@@ -105,7 +105,73 @@ public class BuildingItemStack : RegularItemStack
             // If items were added, we can average the health percentages
             this.buildingHealthPercentage = (this.buildingHealthPercentage * prevQuantity + otherHealthPercentage * added) / this.Quantity;
         }
-        return addRemaining;
+        return new BuildingItemStack(item as BuildingItem, addRemaining.Quantity, (other as BuildingItemStack).buildingHealthPercentage); // Return remaining quantity that couldn't be added with its health percentage
+    }
+
+    override public ItemStack Subtract(ItemStack other)
+    {
+        var r = base.Subtract(other);
+        return new BuildingItemStack(item as BuildingItem, r.Quantity, this.buildingHealthPercentage);
     }
 }
 
+class DurabilityItemStack : ItemStack
+{
+    public override int Quantity
+    {
+        get => Mathf.CeilToInt(_durability / _durabilityItem.MaxDurability);
+        set => _durability = Mathf.Max(0, Mathf.Min(value * _durabilityItem.MaxDurability, _durabilityItem.MaxDurability * item.StackSize));
+    }
+
+    public override bool IsEmpty => _durability <= 0;
+
+    public override bool IsFull => _durability >= _durabilityItem.MaxDurability * item.StackSize;
+
+    public float Durability
+    {
+        get => _durability;
+        set => _durability = Mathf.Max(0, Mathf.Min(value, _durabilityItem.MaxDurability * item.StackSize));
+    }
+
+    public float DurabilityOfCurrentItemPercentage => _durability % _durabilityItem.MaxDurability == 0 ? 1 : _durability % _durabilityItem.MaxDurability / _durabilityItem.MaxDurability;
+
+    private float _durability;
+
+    private DurabilityItem _durabilityItem;
+
+    public DurabilityItemStack(DurabilityItem item, float durability) : base(item)
+    {
+        _durability = durability;
+        _durabilityItem = item;
+    }
+
+    public override ItemStack Add(ItemStack other)
+    {
+        if (!other.item.Equals(this.item))
+            throw new ArgumentException("Cannot add ItemStacks of different items");
+
+        float durabilityLeft = _durabilityItem.MaxDurability * item.StackSize - this._durability;
+        float toAdd = Mathf.Min(durabilityLeft, (other as DurabilityItemStack)._durability);
+        this._durability += toAdd;
+        return new DurabilityItemStack(item as DurabilityItem, ((other as DurabilityItemStack)._durability - toAdd) / _durabilityItem.MaxDurability); // Return remaining quantity that couldn't be added
+    }
+
+    public override bool Equals(ItemStack other)
+    {
+        if (other != null && other.item.Equals(this.item) && other is DurabilityItemStack otherDurabilityStack)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public override ItemStack Subtract(ItemStack other)
+    {
+        if (!other.item.Equals(this.item))
+            throw new ArgumentException("Cannot subtract ItemStacks of different items");
+
+        float toRemove = Mathf.Min(this._durability, (other as DurabilityItemStack)._durability);
+        this._durability -= toRemove;
+        return new DurabilityItemStack(item as DurabilityItem, (other as DurabilityItemStack)._durability - toRemove); // Return the quantity that was removed
+    }
+}

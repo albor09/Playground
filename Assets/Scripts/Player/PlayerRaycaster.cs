@@ -72,6 +72,9 @@ public class PlayerRaycaster : MonoBehaviour
         _camera = Camera.main;
 
         _mousePositionAction = InputSystem.actions.FindAction("Mouse");
+
+        OnMapTargetChange += (value) => { Debug.Log("NEW MAP:" + value?.ToString()); };
+        // OnPointTargetChange += (value) => { Debug.Log("NEW POINT:" + value.ToString()); };
     }
 
     void Update()
@@ -112,6 +115,5 @@ public class PlayerRaycaster : MonoBehaviour
             TargetGridObject = null;
             TargetPoint = null;
         }
-
     }
 }

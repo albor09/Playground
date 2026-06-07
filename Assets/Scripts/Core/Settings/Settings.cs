@@ -21,9 +21,9 @@ public class SettingsManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        LoadSettings();
+        // LoadSettings();
 
-        ApplySettings();
+        // ApplySettings();
     }
 
     void ApplySettings()

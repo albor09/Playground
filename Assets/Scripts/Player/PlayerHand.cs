@@ -23,7 +23,7 @@ public class PlayerHand : MonoBehaviour
         {
             Debug.LogError("PlayerHand currently only supports 1 slot in the inventory.");
         }
-        _inventory.OnInventoryChanged += _UpdateSlot;
+        _inventory.OnInventoryChanged += _OnHandInventoryChanged;
         inventoryUI.OnInventorySlotCkicked += _OnInventorySlotClicked;
 
         slotRectTransform = slot.GetComponent<RectTransform>();
@@ -60,7 +60,11 @@ public class PlayerHand : MonoBehaviour
             }
         }
 
-        OnItemInHandChanged?.Invoke(itemStack);
+    }
+
+    void _OnHandInventoryChanged()
+    {
+        OnItemInHandChanged?.Invoke(ItemInHand);
         _UpdateSlot();
     }
 

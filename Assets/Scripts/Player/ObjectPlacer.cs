@@ -8,24 +8,33 @@ public class ObjectPlacer : MonoBehaviour
 
     [SerializeField] private PlayerHand playerHand;
 
-    private GridObject _currentGhost;
+    private _GhostBuildingComposition _currentGhost;
 
     void Awake()
     {
         playerHand.OnItemInHandChanged += _OnItemInHandChanged;
+        Player.Instance.Raycaster.OnCellTargetChange += _OnTargetCellChanged;
+    }
+
+    private void _OnTargetCellChanged(Cell? c)
+    {
+        if (c is not Cell cell) return;
+
+        _MoveGhost();
+        _UpdateGhostColor();
     }
 
     private void _OnItemInHandChanged(ItemStack stack)
     {
         if (stack == null)
         {
-            if (_currentGhost != null) Destroy(_currentGhost.gameObject);
+            if (_currentGhost != null) _DestroyGhost();
             return;
         }
 
         if (stack.item is BuildingItem item)
         {
-            if (_currentGhost != null) Destroy(_currentGhost.gameObject);
+            if (_currentGhost != null) _DestroyGhost();
 
             if (item.ghostPrefab == null)
             {
@@ -33,7 +42,9 @@ public class ObjectPlacer : MonoBehaviour
             }
             else
             {
-                _currentGhost = Instantiate(item.ghostPrefab, new Vector3(0, -10, 0), Quaternion.identity);
+                var ghost = Instantiate(item.ghostPrefab, new Vector3(0, -10, 0), Quaternion.identity);
+                _currentGhost = new _GhostBuildingComposition(ghost, ghost.GetComponent<BuildingGhost>());
+                _UpdateGhostColor();
             }
         }
     }
@@ -42,7 +53,6 @@ public class ObjectPlacer : MonoBehaviour
     {
         _CheckPlacement();
         _CheckDestruction();
-        _MoveGhost();
     }
 
     void _CheckPlacement()
@@ -63,6 +73,12 @@ public class ObjectPlacer : MonoBehaviour
         {
             if (!item.CanUse(iteUseContext)) return;
             item.Use(iteUseContext);
+        }
+
+        if (itemStack.item is OverTimeUseItem overTimeUseItem && isHeld)
+        {
+            if (!overTimeUseItem.CanUse(iteUseContext)) return;
+            overTimeUseItem.Use(iteUseContext, Time.deltaTime);
         }
     }
 
@@ -109,6 +125,43 @@ public class ObjectPlacer : MonoBehaviour
         var map = raycaster.TargetMap;
         if (cell == null || map == null || point == null) return;
 
-        _currentGhost.transform.position = map.CellRectToVector(map.VectorToCellRect(raycaster.TargetPoint.Value, _currentGhost.size));
+        _currentGhost.transform.position = map.CellRectToVector(map.VectorToCellRect(raycaster.TargetPoint.Value, _currentGhost.Building.size));
+    }
+
+    void _UpdateGhostColor()
+    {
+        var itemStack = playerHand.ItemInHand;
+        if (itemStack == null || itemStack.item is not BuildingItem item) return;
+
+        var raycaster = Player.Instance.Raycaster;
+        var cell = raycaster.TargetCell;
+        var point = raycaster.TargetPoint;
+        var map = raycaster.TargetMap;
+        if (cell == null || map == null || point == null) return;
+
+        var itemUseContext = new ItemUseContext(itemStack, playerHand.Inventory, 0, map, raycaster.TargetPoint.Value, cell.Value);
+        _currentGhost.Ghost.CanPePlaced = item.CanUse(itemUseContext);
+
+    }
+
+    void _DestroyGhost()
+    {
+        Destroy(_currentGhost.gameObject);
+        _currentGhost = null;
+    }
+}
+
+class _GhostBuildingComposition
+{
+    public readonly GridObject Building;
+    public readonly BuildingGhost Ghost;
+
+    public Transform transform => Building.transform;
+    public GameObject gameObject => Building.gameObject;
+
+    public _GhostBuildingComposition(GridObject building, BuildingGhost ghost)
+    {
+        Building = building;
+        Ghost = ghost;
     }
 }

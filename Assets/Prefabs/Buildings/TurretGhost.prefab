@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5504261654459071311}
   - component: {fileID: 2150525189200605657}
+  - component: {fileID: 7136663622387390858}
   m_Layer: 0
   m_Name: TurretGhost
   m_TagString: Untagged
@@ -51,6 +52,21 @@ MonoBehaviour:
   _health: 1000
   _maxHealth: 1000
   item: {fileID: 0}
+--- !u!114 &7136663622387390858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 867268721827858079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8fafa38240ca44da9becda894398ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingGhost
+  renderers:
+  - {fileID: 7963716385475062551}
+  - {fileID: 6314868821165504788}
 --- !u!1 &3054957481538107876
 GameObject:
   m_ObjectHideFlags: 0

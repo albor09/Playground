@@ -42,6 +42,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8456380292661244112}
   - component: {fileID: 4047892650458679197}
+  - component: {fileID: 5222794220886097004}
   m_Layer: 0
   m_Name: WallGhost
   m_TagString: Untagged
@@ -83,6 +84,20 @@ MonoBehaviour:
   _health: 250
   _maxHealth: 250
   item: {fileID: 0}
+--- !u!114 &5222794220886097004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1694856843080592344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e8fafa38240ca44da9becda894398ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingGhost
+  renderers:
+  - {fileID: 5047333830192661318}
 --- !u!1 &7286323236117158171
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,7 +15,7 @@ public class Inventory : MonoBehaviour
         _itemStacks = new ItemStack[maxSlots];
     }
 
-    public int AddItem(ItemStack itemStack)
+    public ItemStack AddItem(ItemStack itemStack)
     {
         ItemStack remaining = itemStack.Clone() as ItemStack;
         for (int i = 0; i < _itemStacks.Length; i++)
@@ -24,7 +24,7 @@ public class Inventory : MonoBehaviour
             {
                 _itemStacks[i] = itemStack;
                 OnInventoryChanged?.Invoke();
-                return 0; // All items added
+                return null; // All items added
             }
             else if (_itemStacks[i].Equals(itemStack) && !_itemStacks[i].IsFull)
             {
@@ -32,24 +32,24 @@ public class Inventory : MonoBehaviour
                 if (remaining.IsEmpty)
                 {
                     OnInventoryChanged?.Invoke();
-                    return 0; // All items added
+                    return null; // All items added
                 }
             }
         }
         OnInventoryChanged?.Invoke();
-        return remaining.Quantity; // Not enough space to add all items
+        return remaining; // Not enough space to add all items
     }
 
-    public int AddItemAtIndex(ItemStack itemStack, int index)
+    public ItemStack AddItemAtIndex(ItemStack itemStack, int index)
     {
         if (index < 0 || index >= _itemStacks.Length)
-            return itemStack.Quantity; // Invalid index
+            return itemStack; // Invalid index
 
         if (_itemStacks[index] == null)
         {
             _itemStacks[index] = itemStack;
             OnInventoryChanged?.Invoke();
-            return 0; // All items added
+            return null; // All items added
         }
         else if (_itemStacks[index].Equals(itemStack) && !_itemStacks[index].IsFull)
         {
@@ -57,18 +57,18 @@ public class Inventory : MonoBehaviour
             if (remaining.IsEmpty)
             {
                 OnInventoryChanged?.Invoke();
-                return 0; // All items added
+                return null; // All items added
             }
             else
             {
                 OnInventoryChanged?.Invoke();
-                return remaining.Quantity; // Not enough space to add all items
+                return remaining; // Not enough space to add all items
             }
         }
-        return itemStack.Quantity; // Slot occupied by a different item
+        return itemStack; // Slot occupied by a different item
     }
 
-    public int RemoveItem(ItemStack itemStack)
+    public ItemStack RemoveItem(ItemStack itemStack)
     {
         ItemStack remaining = itemStack.Clone() as ItemStack;
         for (int i = 0; i < _itemStacks.Length; i++)
@@ -81,25 +81,25 @@ public class Inventory : MonoBehaviour
                 if (remaining.IsEmpty)
                 {
                     OnInventoryChanged?.Invoke();
-                    return 0; // All items removed
+                    return null; // All items removed
                 }
             }
         }
         OnInventoryChanged?.Invoke();
-        return remaining.Quantity; // Not enough items to remove
+        return remaining; // Not enough items to remove
     }
 
-    public int RemoveItemAtIndex(ItemStack itemStack, int index)
+    public ItemStack RemoveItemAtIndex(ItemStack itemStack, int index)
     {
         if (index < 0 || index >= _itemStacks.Length || _itemStacks[index] == null || !_itemStacks[index].Equals(itemStack))
-            return itemStack.Quantity; // Invalid index or empty slot or different item
+            return itemStack; // Invalid index or empty slot or different item
 
         ItemStack remaining = _itemStacks[index].Subtract(itemStack);
         if (_itemStacks[index].IsEmpty)
             _itemStacks[index] = null; // Clear the slot
 
         OnInventoryChanged?.Invoke();
-        return remaining.Quantity; // Return remaining quantity that couldn't be removed
+        return remaining; // Return remaining quantity that couldn't be removed
     }
 
 
@@ -115,16 +115,18 @@ public class Inventory : MonoBehaviour
     public static void TransferItem(Inventory from, Inventory to, ItemStack itemStack, int fromIndex = -1, int toIndex = -1)
     {
         var stack = itemStack.Clone() as ItemStack;
-        int RemovalRemaining = fromIndex != -1 ? from.RemoveItemAtIndex(stack, fromIndex) : from.RemoveItem(stack);
-        int toAdd = stack.Quantity - RemovalRemaining;
-        if (toAdd > 0)
+        ItemStack removalRemaining = fromIndex != -1 ? from.RemoveItemAtIndex(stack, fromIndex) : from.RemoveItem(stack);
+        ItemStack toAdd = stack;
+        if (removalRemaining != null && !removalRemaining.IsEmpty)
         {
-            stack.Quantity = toAdd;
-            int addRemaining = toIndex != -1 ? to.AddItemAtIndex(stack, toIndex) : to.AddItem(stack);
-            if (addRemaining > 0)
+            toAdd.Subtract(removalRemaining);
+        }
+        if (!toAdd.IsEmpty)
+        {
+            ItemStack addRemaining = toIndex != -1 ? to.AddItemAtIndex(stack, toIndex) : to.AddItem(stack);
+            if (addRemaining != null)
             {
-                stack.Quantity = addRemaining;
-                from.AddItem(stack);
+                from.AddItem(addRemaining);
             }
         }
     }
