@@ -53,8 +53,12 @@ public class ObjectPlacer : MonoBehaviour
 
     void Update()
     {
-        _CheckPlacement();
         _CheckDestruction();
+    }
+
+    void FixedUpdate()
+    {
+        _CheckPlacement();
     }
 
     void _CheckPlacement()
@@ -62,8 +66,7 @@ public class ObjectPlacer : MonoBehaviour
         var itemStack = playerHand.ItemInHand;
         if (itemStack == null) return;
         bool isHeld = Input.GetMouseButton(0);
-        bool isClicked = Input.GetMouseButtonDown(0);
-        if (!isClicked && !isHeld) return;
+        if (!isHeld) return;
 
         var raycaster = Player.Instance.Raycaster;
         var cell = raycaster.TargetCell;
@@ -72,7 +75,7 @@ public class ObjectPlacer : MonoBehaviour
         if (point == null || cell == null || map == null || raycaster.TargetPoint == null) return;
 
         var iteUseContext = new ItemUseContext(itemStack, playerHand.Inventory, 0, map, raycaster.TargetPoint.Value, cell.Value);
-        if (itemStack.item is SingleUseItem item && isClicked)
+        if (itemStack.item is SingleUseItem item)
         {
             if (!item.CanUse(iteUseContext)) return;
             bool success = item.Use(iteUseContext);
