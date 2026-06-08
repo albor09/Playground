@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class InventoryUI : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Transform slotsParent;
 
     public event Action<int> OnSelectedSlotChange;
-    public event Action<int, Inventory> OnInventorySlotCkicked;
+    public event EventHandler<InventorySlotClickEventArgs> OnInventorySlotCkicked;
 
     private List<InventorySlotUI> _slots;
     private int _selectedSlotInd = -1;
@@ -72,12 +73,29 @@ public class InventoryUI : MonoBehaviour
                 var slotObj = Instantiate(slotPrefab, slotsParent);
                 var slotUI = slotObj.GetComponent<InventorySlotUI>();
                 var li = i; // Local copy for the lambda
-                slotObj.GetComponent<InventorySlotUI>().OnClicked += (tqwe) =>
+                slotObj.GetComponent<InventorySlotUI>().OnClicked += (eventData) =>
                {
-                   OnInventorySlotCkicked?.Invoke(li, inventory);
+
+                   OnInventorySlotCkicked?.Invoke(this, new InventorySlotClickEventArgs(inventory, li, eventData));
                };
                 _slots.Add(slotUI);
             }
         }
     }
 }
+
+public class InventorySlotClickEventArgs : EventArgs
+{
+    public readonly Inventory Inventory;
+    public readonly int Index;
+    public readonly PointerEventData EventData;
+
+    public InventorySlotClickEventArgs(Inventory inventory, int index, PointerEventData eventData)
+    {
+        Inventory = inventory;
+        Index = index;
+        EventData = eventData;
+    }
+
+}
+

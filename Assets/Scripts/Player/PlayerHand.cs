@@ -29,8 +29,11 @@ public class PlayerHand : MonoBehaviour
         slotRectTransform = slot.GetComponent<RectTransform>();
     }
 
-    private void _OnInventorySlotClicked(int index, Inventory inventory)
+    private void _OnInventorySlotClicked(object sender, InventorySlotClickEventArgs e)
     {
+        var index = e.Index;
+        var inventory = e.Inventory;
+
         var itemStack = inventory.GetItemStacksAtSlot(index);
         if (ItemInHand != null)
         {
@@ -55,7 +58,9 @@ public class PlayerHand : MonoBehaviour
         {
             if (itemStack != null)
             {
-                Inventory.TransferItem(inventory, _inventory, itemStack, index, 0);
+                float portion = e.EventData.button == UnityEngine.EventSystems.PointerEventData.InputButton.Left ? 1 : 0.5f;
+                if (itemStack.IsUnit) portion = 1;
+                Inventory.TransferItem(inventory, _inventory, itemStack.GetPortion(portion), index, 0);
                 src = inventory;
             }
         }

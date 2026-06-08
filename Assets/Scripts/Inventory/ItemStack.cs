@@ -13,11 +13,15 @@ public abstract class ItemStack : IEquatable<ItemStack>, ICloneable
 
     public abstract bool IsEmpty { get; }
     public abstract bool IsFull { get; }
+    public abstract bool IsUnit { get; }
+
 
     public abstract bool Equals(ItemStack other);
 
     public abstract ItemStack Add(ItemStack other);
     public abstract ItemStack Subtract(ItemStack other);
+
+    public abstract ItemStack GetPortion(float portion);
 
     public object Clone()
     {
@@ -36,6 +40,8 @@ public class RegularItemStack : ItemStack
 
     public override bool IsEmpty => _quantity <= 0;
     public override bool IsFull => _quantity >= item.StackSize;
+
+    public override bool IsUnit => _quantity == 1;
 
     public RegularItemStack(Item item, int quantity) : base(item)
     {
@@ -74,6 +80,10 @@ public class RegularItemStack : ItemStack
         return new RegularItemStack(item, other.Quantity - toRemove); // Return remaining quantity that couldn't be removed
     }
 
+    public override ItemStack GetPortion(float portion)
+    {
+        return new RegularItemStack(item, (int)(_quantity * portion));
+    }
 }
 
 public class BuildingItemStack : RegularItemStack
@@ -113,6 +123,12 @@ public class BuildingItemStack : RegularItemStack
         var r = base.Subtract(other);
         return new BuildingItemStack(item as BuildingItem, r.Quantity, this.buildingHealthPercentage);
     }
+
+    public override ItemStack GetPortion(float portion)
+    {
+        var basePortion = base.GetPortion(portion);
+        return new BuildingItemStack(item as BuildingItem, basePortion.Quantity, buildingHealthPercentage);
+    }
 }
 
 class DurabilityItemStack : ItemStack
@@ -134,6 +150,8 @@ class DurabilityItemStack : ItemStack
     }
 
     public float DurabilityOfCurrentItemPercentage => _durability % _durabilityItem.MaxDurability == 0 ? 1 : _durability % _durabilityItem.MaxDurability / _durabilityItem.MaxDurability;
+
+    public override bool IsUnit => _durability <= _durabilityItem.MaxDurability;
 
     private float _durability;
 
@@ -173,5 +191,10 @@ class DurabilityItemStack : ItemStack
         float toRemove = Mathf.Min(this._durability, (other as DurabilityItemStack)._durability);
         this._durability -= toRemove;
         return new DurabilityItemStack(item as DurabilityItem, (other as DurabilityItemStack)._durability - toRemove); // Return the quantity that was removed
+    }
+
+    public override ItemStack GetPortion(float portion)
+    {
+        return new DurabilityItemStack(_durabilityItem, Durability * portion);
     }
 }

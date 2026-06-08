@@ -13,7 +13,7 @@ public class InventorySlotUI : MonoBehaviour
 
     [SerializeField] private EventTrigger eventTrigger;
 
-    public event System.Action<InventorySlotUI> OnClicked;
+    public event System.Action<PointerEventData> OnClicked;
 
     private ItemStack _itemStack;
 
@@ -100,6 +100,6 @@ public class InventorySlotUI : MonoBehaviour
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        OnClicked?.Invoke(this);
+        OnClicked?.Invoke(eventData);
     }
 }
