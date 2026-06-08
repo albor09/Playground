@@ -3,12 +3,20 @@ using UnityEngine;
 public class GridObject : MonoBehaviour
 {
     public Cell size;
-    public float Health { get => _health; set => _health = Mathf.Clamp(value, 0, _maxHealth); }
+    public float Health
+    {
+        get => _health; set
+        {
+            _health = Mathf.Clamp(value, 0, _maxHealth);
+            _healthBarController.Health = HealthPercentage;
+        }
+    }
     [SerializeField] private float _health;
     public float MaxHealth => _maxHealth;
     [SerializeField] private float _maxHealth;
     public Item item;
 
+    [SerializeField] private HealthBarController _healthBarController;
 
     public float HealthPercentage => _health / _maxHealth;
 
@@ -26,6 +34,7 @@ public class GridObject : MonoBehaviour
     {
         _map = map;
         _cellRect = cellRect;
+        _healthBarController.Health = HealthPercentage;
         OnBuildingPlaced?.Invoke();
     }
 

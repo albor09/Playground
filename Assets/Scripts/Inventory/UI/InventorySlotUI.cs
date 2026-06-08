@@ -90,6 +90,7 @@ public class InventorySlotUI : MonoBehaviour
         countText.text = "";
         iconImage.sprite = null;
         iconImage.enabled = false;
+        healthBar.gameObject.SetActive(false);
     }
 
     private void _UpdateSelected()

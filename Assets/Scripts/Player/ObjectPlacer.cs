@@ -8,6 +8,8 @@ public class ObjectPlacer : MonoBehaviour
 
     [SerializeField] private PlayerHand playerHand;
 
+    [SerializeField] private ParticleSystem buildingPlaceEffect;
+
     private _GhostBuildingComposition _currentGhost;
 
     void Awake()
@@ -66,13 +68,14 @@ public class ObjectPlacer : MonoBehaviour
         var raycaster = Player.Instance.Raycaster;
         var cell = raycaster.TargetCell;
         var map = raycaster.TargetMap;
-        if (cell == null || map == null || raycaster.TargetPoint == null) return;
+        var point = raycaster.TargetPoint;
+        if (point == null || cell == null || map == null || raycaster.TargetPoint == null) return;
 
         var iteUseContext = new ItemUseContext(itemStack, playerHand.Inventory, 0, map, raycaster.TargetPoint.Value, cell.Value);
         if (itemStack.item is SingleUseItem item && isClicked)
         {
             if (!item.CanUse(iteUseContext)) return;
-            item.Use(iteUseContext);
+            bool success = item.Use(iteUseContext);
         }
 
         if (itemStack.item is OverTimeUseItem overTimeUseItem && isHeld)

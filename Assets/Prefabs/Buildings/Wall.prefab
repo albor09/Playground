@@ -248,6 +248,7 @@ Transform:
   - {fileID: 281696442581765403}
   - {fileID: 3863301846825363447}
   - {fileID: 5486774096669287359}
+  - {fileID: 674060572348014871}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4827244100086226349
@@ -268,6 +269,7 @@ MonoBehaviour:
   _health: 250
   _maxHealth: 250
   item: {fileID: 11400000, guid: f7eb52da8f60a6c449836e8faaae23ae, type: 2}
+  _healthBarController: {fileID: 8201079639761528541}
 --- !u!114 &2990289094520108945
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1049,3 +1051,80 @@ Transform:
   - {fileID: 9140457078414720836}
   m_Father: {fileID: 7355877269613424310}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1647364668261544345
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7355877269613424310}
+    m_Modifications:
+    - target: {fileID: 2021359911433957595, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_Name
+      value: HealthBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 2021359911433957595, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.23622273
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.06551035
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9342283
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.25908437
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 31
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -151.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+--- !u!4 &674060572348014871 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2271542596702851214, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+  m_PrefabInstance: {fileID: 1647364668261544345}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8201079639761528541 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7425462765624399684, guid: 39dab716910e91a459f27066e8bd02db, type: 3}
+  m_PrefabInstance: {fileID: 1647364668261544345}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30364defa773eba468539d6ee700b17b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeathBarController
