@@ -4,6 +4,7 @@ using UnityEngine;
 public class Inventory : MonoBehaviour
 {
     [SerializeField] private int maxSlots = 20;
+    [SerializeField] private int stackSizeOverride = -1;
     public int MaxSlots => maxSlots;
 
     private ItemStack[] _itemStacks;
@@ -22,11 +23,16 @@ public class Inventory : MonoBehaviour
         {
             if (_itemStacks[i] == null)
             {
-                _itemStacks[i] = itemStack;
-                OnInventoryChanged?.Invoke();
-                return null; // All items added
+                _itemStacks[i] = remaining.Clone() as ItemStack;
+                _itemStacks[i].Quantity = 0;
+                remaining = _itemStacks[i].Add(remaining, stackSizeOverride);
+                if (remaining.IsEmpty)
+                {
+                    OnInventoryChanged?.Invoke();
+                    return null; // All items added
+                }
             }
-            else if (_itemStacks[i].Equals(itemStack) && !_itemStacks[i].IsFull)
+            else if (_itemStacks[i].Equals(remaining) && !_IsStackFull(_itemStacks[i]))
             {
                 remaining = _itemStacks[i].Add(remaining);
                 if (remaining.IsEmpty)
@@ -42,18 +48,28 @@ public class Inventory : MonoBehaviour
 
     public ItemStack AddItemAtIndex(ItemStack itemStack, int index)
     {
+        ItemStack remaining = itemStack.Clone() as ItemStack;
         if (index < 0 || index >= _itemStacks.Length)
-            return itemStack; // Invalid index
+            return remaining; // Invalid index
 
         if (_itemStacks[index] == null)
         {
-            _itemStacks[index] = itemStack;
+            _itemStacks[index] = remaining.Clone() as ItemStack;
+            _itemStacks[index].Quantity = 0;
+            remaining = _itemStacks[index].Add(remaining, stackSizeOverride);
             OnInventoryChanged?.Invoke();
-            return null; // All items added
+            if (remaining.IsEmpty)
+            {
+                return null; // All items added
+            }
+            else
+            {
+                return remaining;
+            }
         }
-        else if (_itemStacks[index].Equals(itemStack) && !_itemStacks[index].IsFull)
+        else if (_itemStacks[index].Equals(itemStack) && !_IsStackFull(_itemStacks[index]))
         {
-            ItemStack remaining = _itemStacks[index].Add(itemStack);
+            remaining = _itemStacks[index].Add(remaining, stackSizeOverride);
             if (remaining.IsEmpty)
             {
                 OnInventoryChanged?.Invoke();
@@ -145,6 +161,12 @@ public class Inventory : MonoBehaviour
             inv2.AddItemAtIndex(stack1, index2);
         if (stack2 != null)
             inv1.AddItemAtIndex(stack2, index1);
+    }
+
+    private bool _IsStackFull(ItemStack stack)
+    {
+        if (stackSizeOverride != -1 && stack.Quantity >= stackSizeOverride) return true;
+        return stack.IsFull;
     }
 }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class ObjectPlacer : MonoBehaviour
 {
@@ -53,11 +54,13 @@ public class ObjectPlacer : MonoBehaviour
 
     void Update()
     {
+        if (EventSystem.current.IsPointerOverGameObject()) return;
         _CheckDestruction();
     }
 
     void FixedUpdate()
     {
+        if (EventSystem.current.IsPointerOverGameObject()) return;
         _CheckPlacement();
     }
 
@@ -81,7 +84,7 @@ public class ObjectPlacer : MonoBehaviour
             bool success = item.Use(iteUseContext);
         }
 
-        if (itemStack.item is OverTimeUseItem overTimeUseItem && isHeld)
+        if (itemStack.item is OverTimeUseItem overTimeUseItem)
         {
             if (!overTimeUseItem.CanUse(iteUseContext)) return;
             overTimeUseItem.Use(iteUseContext, Time.deltaTime);
@@ -97,7 +100,7 @@ public class ObjectPlacer : MonoBehaviour
 
         if (Input.GetMouseButtonDown(1))
         {
-            var obj = map.GetObjectAtCell(cell.Value);
+            var obj = map.GetBuildingAtCell(cell.Value);
             if (obj == null) return;
 
             var item = obj.item;
@@ -107,7 +110,7 @@ public class ObjectPlacer : MonoBehaviour
             var stack = item.CreateItemStack(1) as BuildingItemStack;
             stack.buildingHealthPercentage = obj.HealthPercentage;
 
-            map.RemoveObject(obj);
+            map.RemoveBuilding(obj);
             Destroy(obj.gameObject);
             // TODO: Move from manual merge check and all cases handling
             if (playerHand.ItemInHand != null && playerHand.ItemInHand.Equals(stack))
@@ -159,13 +162,13 @@ public class ObjectPlacer : MonoBehaviour
 
 class _GhostBuildingComposition
 {
-    public readonly GridObject Building;
+    public readonly Building Building;
     public readonly BuildingGhost Ghost;
 
     public Transform transform => Building.transform;
     public GameObject gameObject => Building.gameObject;
 
-    public _GhostBuildingComposition(GridObject building, BuildingGhost ghost)
+    public _GhostBuildingComposition(Building building, BuildingGhost ghost)
     {
         Building = building;
         Ghost = ghost;

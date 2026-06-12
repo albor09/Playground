@@ -9,7 +9,7 @@ public class BuildingGhost : MonoBehaviour
 
     public bool CanPePlaced { get => _canbePlaced; set { _SetGhostColor(value); } }
 
-    private Theme theme;
+    private GhostConfig theme;
 
     private void _SetGhostColor(bool canBePlaced)
     {
@@ -18,7 +18,7 @@ public class BuildingGhost : MonoBehaviour
         _canbePlaced = canBePlaced;
         if (theme == null)
         {
-            theme = Dependencies.Instance.Theme;
+            theme = Config.Instance.Ghost;
         }
         renderers.ForEach((r) => r.material.color = _canbePlaced ? theme.ghostCanBePlacedColor : theme.ghostCannotBePlacedColor);
 

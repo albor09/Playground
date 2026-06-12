@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cac2ba12d24a82341a9c3cc0b3e386a9, type: 3}
+  m_Name: TransportBelt
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingItem
+  ItemTag: transport_belt
+  ItemName: Transport belt
+  Description: okay
+  StackSize: 512
+  Icon: {fileID: 21300000, guid: 9e412fcc1b2c332449bcc241076f4fbd, type: 3}
+  ItemType: 1
+  buildingPrefab: {fileID: 4422946314557554103, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+  ghostPrefab: {fileID: 6404103764157814565, guid: 2eb2a29750c5b21418b0255d88b65475, type: 3}

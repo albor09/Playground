@@ -10,7 +10,7 @@ class RepairKitItem : DurabilityItem
     {
         if (context.cell == null || context.gridMap == null) return false;
 
-        var building = context.gridMap.GetObjectAtCell(context.cell);
+        var building = context.gridMap.GetBuildingAtCell(context.cell);
         if (building == null || building.Health >= building.MaxHealth) return false;
         return true;
     }
@@ -19,7 +19,7 @@ class RepairKitItem : DurabilityItem
     {
         if (context.cell == null || context.gridMap == null) return false;
 
-        var building = context.gridMap.GetObjectAtCell(context.cell);
+        var building = context.gridMap.GetBuildingAtCell(context.cell);
         if (building == null || building.Health >= building.MaxHealth) return false;
 
         building.Health += RepairSpeed * deltaTime;

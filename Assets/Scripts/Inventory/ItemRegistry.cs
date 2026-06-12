@@ -1,12 +1,15 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
-class ItemRegistry : MonoBehaviour
+class Registry : MonoBehaviour
 {
-    public static ItemRegistry Instance { get; private set; }
+    public static Registry Instance { get; private set; }
 
     [SerializeField] private List<Item> items;
     private Dictionary<string, Item> _itemsByTag = new Dictionary<string, Item>();
+    [SerializeField] private List<ResourceConfig> resources;
+    private Dictionary<string, ResourceConfig> _resourcesByTag = new Dictionary<string, ResourceConfig>();
 
     private void Awake()
     {
@@ -18,6 +21,7 @@ class ItemRegistry : MonoBehaviour
         Instance = this;
 
         _LoadItems();
+        _LoadResources();
     }
 
     public Item GetItemByTag(string tag)
@@ -30,6 +34,12 @@ class ItemRegistry : MonoBehaviour
         return null;
     }
 
+    public List<ResourceConfig> GetAllResources()
+    {
+        return new List<ResourceConfig>(resources);
+    }
+
+
     private void _LoadItems()
     {
         foreach (var item in items)
@@ -40,6 +50,19 @@ class ItemRegistry : MonoBehaviour
                 continue;
             }
             _itemsByTag[item.ItemTag] = item;
+        }
+    }
+
+    private void _LoadResources()
+    {
+        foreach (var resource in resources)
+        {
+            if (_resourcesByTag.ContainsKey(resource.ResourceTag))
+            {
+                Debug.LogError($"Duplicate resource tag {resource.ResourceTag} found in registry. Skipping...");
+                continue;
+            }
+            _resourcesByTag[resource.ResourceTag] = resource;
         }
     }
 }

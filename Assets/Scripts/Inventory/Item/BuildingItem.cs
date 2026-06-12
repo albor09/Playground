@@ -4,8 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "New Building Item", menuName = "Inventory/Building Item")]
 public class BuildingItem : SingleUseItem
 {
-    public GridObject buildingPrefab;
-    public GridObject ghostPrefab;
+    public Building buildingPrefab;
+    public Building ghostPrefab;
 
     public override bool CanUse(ItemUseContext context)
     {
@@ -25,7 +25,7 @@ public class BuildingItem : SingleUseItem
         building.GetComponents<IBuildingInitialize>().ToList().ForEach(i => i.InitializeBuilding());
         try
         {
-            context.gridMap.PlaceObject(building, cellRect);
+            context.gridMap.PlaceBuilding(building, cellRect);
             var stack = context.itemStack.Clone() as ItemStack;
             stack.Quantity = 1;
             context.inventory.RemoveItemAtIndex(stack, context.inventorySlotIndex);

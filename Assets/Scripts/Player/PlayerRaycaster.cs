@@ -44,8 +44,8 @@ public class PlayerRaycaster : MonoBehaviour
             }
         }
     }
-    private GridObject _targetGridObject;
-    public GridObject TargetGridObject
+    private Building _targetGridObject;
+    public Building TargetGridObject
     {
         get => _targetGridObject; private set
         {
@@ -58,7 +58,7 @@ public class PlayerRaycaster : MonoBehaviour
     }
 
     public Action<Cell?> OnCellTargetChange;
-    public Action<GridObject> OnGridObjectTargetChange;
+    public Action<Building> OnGridObjectTargetChange;
     public Action<Vector3?> OnPointTargetChange;
     public Action<GridMap> OnMapTargetChange;
 
@@ -98,7 +98,7 @@ public class PlayerRaycaster : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit, 100, gridObjectLayerMask))
             {
-                var gridObject = hit.collider.GetComponent<GridObject>();
+                var gridObject = hit.collider.GetComponent<Building>();
                 TargetGridObject = gridObject;
             }
             else

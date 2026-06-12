@@ -375,6 +375,17 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_IsOn: 1
+--- !u!114 &51822118 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 962273255015885305, guid: 636a560d5116b6841a42528ed8a4536e, type: 3}
+  m_PrefabInstance: {fileID: 293280764183961611}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dddb54ba82f64344883aaa64e6041b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grid
 --- !u!1 &139185485
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,6 +826,53 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &331287211
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 331287212}
+  - component: {fileID: 331287213}
+  m_Layer: 0
+  m_Name: BeltManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &331287212
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331287211}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.65618, y: 0.5, z: 1.62301}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &331287213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 331287211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3163bd08aaf100940a214d27d560a30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BeltManager
+  map: {fileID: 51822118}
+  material: {fileID: 2100000, guid: 3780e6713bd085e4bae69beeaf3d74a4, type: 2}
+  beltUpdateRate: 0.032
 --- !u!1 &362663365
 GameObject:
   m_ObjectHideFlags: 0
@@ -2130,7 +2188,7 @@ GameObject:
   - component: {fileID: 956561051}
   - component: {fileID: 956561050}
   m_Layer: 0
-  m_Name: Dependencies
+  m_Name: Config
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2149,6 +2207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dependencies
   theme: {fileID: 11400000, guid: 0a291bcf648702443b636c7561beb8a9, type: 2}
+  beltConfig: {fileID: 11400000, guid: 6055b512805f4cc41a4d1c2dc09ec92d, type: 2}
 --- !u!4 &956561051
 Transform:
   m_ObjectHideFlags: 0
@@ -2212,6 +2271,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f7eb52da8f60a6c449836e8faaae23ae, type: 2}
   - {fileID: 11400000, guid: 5eaeb789d56f40b48be5541b47cb1533, type: 2}
   - {fileID: 11400000, guid: 8f3f13c8e08555746a6db9ebeb484ba1, type: 2}
+  - {fileID: 11400000, guid: deef1b5f32cfdd246947bc912dfd7476, type: 2}
+  resources:
+  - {fileID: 11400000, guid: 7f209145f21531b4b8de35b98b850797, type: 2}
 --- !u!1 &1056914559
 GameObject:
   m_ObjectHideFlags: 0
@@ -3014,20 +3076,16 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1710470886}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bf6945e59e93d8942b715f96e71d7d86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AddToInventory
   itemsToAdd:
   - key: wall
-    value: 520
-  - key: wall
-    value: 8
-  - key: repair_kit
-    value: 8
-  - key: turret
-    value: 16
+    value: 512
+  - key: transport_belt
+    value: 512
 --- !u!114 &1710470892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3041,6 +3099,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   maxSlots: 20
+  stackSizeOverride: -1
 --- !u!114 &1710470893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3289,6 +3348,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
   maxSlots: 1
+  stackSizeOverride: -1
 --- !u!114 &2076790204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3455,12 +3515,16 @@ PrefabInstance:
       value: Grid
       objectReference: {fileID: 0}
     - target: {fileID: 962273255015885305, guid: 636a560d5116b6841a42528ed8a4536e, type: 3}
+      propertyPath: seed
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 962273255015885305, guid: 636a560d5116b6841a42528ed8a4536e, type: 3}
       propertyPath: size.x
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 962273255015885305, guid: 636a560d5116b6841a42528ed8a4536e, type: 3}
       propertyPath: size.y
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 6248118836450678687, guid: 636a560d5116b6841a42528ed8a4536e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3524,3 +3588,4 @@ SceneRoots:
   - {fileID: 956561051}
   - {fileID: 557759599}
   - {fileID: 139185490}
+  - {fileID: 331287212}

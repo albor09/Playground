@@ -15,12 +15,12 @@ public class Wall : MonoBehaviour, IBuildingInitialize
     // 0 = 0, 1 = 90, 2 = 180, 3 = 270
     [SerializeField] int rotation;
 
-    private GridObject _gridObject;
+    private Building _gridObject;
 
 
     public void InitializeBuilding()
     {
-        _gridObject = GetComponent<GridObject>();
+        _gridObject = GetComponent<Building>();
         _gridObject.OnBuildingPlaced += _OnBuildingPlaced;
         _gridObject.OnBuildingDestroyed += _OnBuildingDestroyed;
     }
@@ -30,7 +30,7 @@ public class Wall : MonoBehaviour, IBuildingInitialize
         for (int i = 0; i < 4; i++)
         {
             Cell neighborCell = _gridObject.CellRect.start + Cell.DirectionToCell(i);
-            GridObject neighborObj = _gridObject.Map.GetObjectAtCell(neighborCell);
+            Building neighborObj = _gridObject.Map.GetBuildingAtCell(neighborCell);
             if (neighborObj != null && neighborObj.TryGetComponent(out Wall neighborWall))
             {
                 neighborWall.UpdateWall();
@@ -44,7 +44,7 @@ public class Wall : MonoBehaviour, IBuildingInitialize
         for (int i = 0; i < 4; i++)
         {
             Cell neighborCell = _gridObject.CellRect.start + Cell.DirectionToCell(i);
-            GridObject neighborObj = _gridObject.Map.GetObjectAtCell(neighborCell);
+            Building neighborObj = _gridObject.Map.GetBuildingAtCell(neighborCell);
             if (neighborObj != null && neighborObj.TryGetComponent<Wall>(out _))
             {
                 neighbors[i] = 1;
@@ -117,7 +117,7 @@ public class Wall : MonoBehaviour, IBuildingInitialize
         for (int i = 0; i < 4; i++)
         {
             Cell neighborCell = _gridObject.CellRect.start + Cell.DirectionToCell(i);
-            GridObject neighborObj = _gridObject.Map.GetObjectAtCell(neighborCell);
+            Building neighborObj = _gridObject.Map.GetBuildingAtCell(neighborCell);
             if (neighborObj != null && neighborObj.TryGetComponent(out Wall neighborWall))
             {
                 neighborWall.UpdateWall();

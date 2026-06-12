@@ -18,7 +18,7 @@ public abstract class ItemStack : IEquatable<ItemStack>, ICloneable
 
     public abstract bool Equals(ItemStack other);
 
-    public abstract ItemStack Add(ItemStack other);
+    public abstract ItemStack Add(ItemStack other, int itemStackSizeOverride = -1);
     public abstract ItemStack Subtract(ItemStack other);
 
     public abstract ItemStack GetPortion(float portion);
@@ -58,12 +58,13 @@ public class RegularItemStack : ItemStack
         return false;
     }
 
-    public override ItemStack Add(ItemStack other)
+    public override ItemStack Add(ItemStack other, int itemStackSizeOverride = -1)
     {
+        int stackSize = itemStackSizeOverride != -1 ? itemStackSizeOverride : item.StackSize;
         if (!other.item.Equals(this.item))
             throw new ArgumentException("Cannot add ItemStacks of different items");
 
-        int spaceLeft = item.StackSize - this.Quantity;
+        int spaceLeft = stackSize - this.Quantity;
         int toAdd = Mathf.Min(spaceLeft, other.Quantity);
         this.Quantity += toAdd;
         return new RegularItemStack(item, other.Quantity - toAdd); // Return remaining quantity that couldn't be added
@@ -104,10 +105,10 @@ public class BuildingItemStack : RegularItemStack
             || (this.buildingHealthPercentage == 1 && otherBuildingStack.buildingHealthPercentage == 1));
     }
 
-    override public ItemStack Add(ItemStack other)
+    override public ItemStack Add(ItemStack other, int itemStackSizeOverride)
     {
         int prevQuantity = this.Quantity;
-        var addRemaining = base.Add(other);
+        var addRemaining = base.Add(other, itemStackSizeOverride);
         int added = other.Quantity - addRemaining.Quantity;
         if (added > 0)
         {
@@ -163,12 +164,13 @@ class DurabilityItemStack : ItemStack
         _durabilityItem = item;
     }
 
-    public override ItemStack Add(ItemStack other)
+    public override ItemStack Add(ItemStack other, int itemStackSizeOverride = -1)
     {
+        int stackSize = itemStackSizeOverride != -1 ? itemStackSizeOverride : item.StackSize;
         if (!other.item.Equals(this.item))
             throw new ArgumentException("Cannot add ItemStacks of different items");
 
-        float durabilityLeft = _durabilityItem.MaxDurability * item.StackSize - this._durability;
+        float durabilityLeft = _durabilityItem.MaxDurability * stackSize - this._durability;
         float toAdd = Mathf.Min(durabilityLeft, (other as DurabilityItemStack)._durability);
         this._durability += toAdd;
         return new DurabilityItemStack(item as DurabilityItem, ((other as DurabilityItemStack)._durability - toAdd) / _durabilityItem.MaxDurability); // Return remaining quantity that couldn't be added

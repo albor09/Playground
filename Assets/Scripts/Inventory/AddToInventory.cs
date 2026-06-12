@@ -11,7 +11,7 @@ public class AddToInventory : MonoBehaviour
 
         foreach (var kvp in itemsToAdd)
         {
-            inventory.AddItem(ItemRegistry.Instance.GetItemByTag(kvp.key).CreateItemStack(kvp.value));
+            inventory.AddItem(Registry.Instance.GetItemByTag(kvp.key).CreateItemStack(kvp.value));
             Debug.Log($"Added {kvp.value} {kvp.key} items to inventory");
         }
     }

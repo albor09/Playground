@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public abstract class Item : ScriptableObject
+[CreateAssetMenu(fileName = "New Item", menuName = "Inventory/Item")]
+public class Item : ScriptableObject
 {
     public string ItemTag;
     public string ItemName;
@@ -10,7 +11,7 @@ public abstract class Item : ScriptableObject
     public Sprite Icon;
     public ItemType ItemType;
 
-    public abstract ItemStack CreateItemStack(int quantity);
+    public virtual ItemStack CreateItemStack(int quantity) => new RegularItemStack(this, quantity);
 }
 
 public enum ItemType

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 952b293748c7213458703779b5aab303, type: 3}
-  m_Name: DefaultTheme
+  m_Name: GhostConfig
   m_EditorClassIdentifier: Assembly-CSharp::Theme
   ghostCanBePlacedColor: {r: 0.089953184, g: 1, b: 0, a: 0.2509804}
   ghostCannotBePlacedColor: {r: 1, g: 0.043573692, b: 0, a: 0.2509804}

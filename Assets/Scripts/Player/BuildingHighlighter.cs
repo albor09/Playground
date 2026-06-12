@@ -15,7 +15,7 @@ public class BuildingHighlighter : MonoBehaviour
     {
         var c = Player.Instance.Raycaster.TargetCell;
         var map = Player.Instance.Raycaster.TargetMap;
-        if (c.HasValue && map.GetObjectAtCell(c.Value) is GridObject building)
+        if (c.HasValue && map.GetBuildingAtCell(c.Value) is Building building)
         {
             highlighter.localScale = new Vector3(building.size.x * map.cellSize.x, transform.localScale.y, building.size.y * map.cellSize.y);
             highlighter.position = building.transform.position;

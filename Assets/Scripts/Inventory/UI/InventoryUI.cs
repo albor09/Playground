@@ -64,7 +64,8 @@ public class InventoryUI : MonoBehaviour
         void SpawnSlots()
         {
             var slotsParentRect = slotsParent.GetComponent<RectTransform>().rect;
-            int slotsCanBeShown = slotsParentRect.width > 0 ? Mathf.FloorToInt(slotsParentRect.width / slotPrefab.transform.localScale.x) : 0;
+            var slotRect = slotPrefab.GetComponent<RectTransform>().rect;
+            int slotsCanBeShown = slotsParentRect.width > 0 ? Mathf.FloorToInt(slotsParentRect.width / (slotRect.width + 8)) : 0;
             int slotsToSpawn = Mathf.Min(inventory.MaxSlots, slotsCanBeShown);
 
             _slots = new List<InventorySlotUI>();

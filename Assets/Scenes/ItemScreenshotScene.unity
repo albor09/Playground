@@ -251,7 +251,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 1.17
+  orthographic size: 0.77
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -402,6 +402,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 81a38b6e36886bf4c81805519d1bff48, type: 3}
+--- !u!1001 &1444509164
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.7122067
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.62697697
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.23518088
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.21059787
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 277.19202
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -34.501
+      objectReference: {fileID: 0}
+    - target: {fileID: 8138463043363896284, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -2.322
+      objectReference: {fileID: 0}
+    - target: {fileID: 8678581523939264856, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
+      propertyPath: m_Name
+      value: TransportBelt
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 5670a79558647d4449cc45bd0c0f767f, type: 3}
 --- !u!1001 &1578774949
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -453,6 +510,10 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 84e7c96d484d0c340852de317a4fe1f8, type: 3}
       propertyPath: m_Name
       value: RepairKit
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 84e7c96d484d0c340852de317a4fe1f8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -595,3 +656,4 @@ SceneRoots:
   - {fileID: 676298556}
   - {fileID: 238769264}
   - {fileID: 1578774949}
+  - {fileID: 1444509164}

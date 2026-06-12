@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GridObject : MonoBehaviour
+public class Building : MonoBehaviour
 {
     public Cell size;
     public float Health
@@ -8,7 +8,8 @@ public class GridObject : MonoBehaviour
         get => _health; set
         {
             _health = Mathf.Clamp(value, 0, _maxHealth);
-            _healthBarController.Health = HealthPercentage;
+            if (_healthBarController != null)
+                _healthBarController.Health = HealthPercentage;
         }
     }
     [SerializeField] private float _health;
@@ -34,19 +35,14 @@ public class GridObject : MonoBehaviour
     {
         _map = map;
         _cellRect = cellRect;
-        _healthBarController.Health = HealthPercentage;
+        if (_healthBarController != null)
+            _healthBarController.Health = HealthPercentage;
         OnBuildingPlaced?.Invoke();
     }
 
     public void DestroyBuilding()
     {
         OnBuildingDestroyed?.Invoke();
-    }
-
-
-    public void TakeDamage(int damage)
-    {
-        // Implementation for taking damage
     }
 }
 
